@@ -52,6 +52,25 @@ async function getAccounts() {
   };
 }
 
+// 👇 ADD THIS ABOVE your POST /mcp
+
+app.get("/mcp", (req, res) => {
+  res.json({
+    name: "CRMNEXT MCP Server",
+    version: "1.0.0",
+    tools: [
+      {
+        name: "get_accounts",
+        description: "Fetch customer accounts",
+        input_schema: {
+          type: "object",
+          properties: {}
+        }
+      }
+    ]
+  });
+});
+
 // 🧠 MCP ENDPOINT
 app.post("/mcp", async (req, res) => {
   const { tool, input } = req.body;
